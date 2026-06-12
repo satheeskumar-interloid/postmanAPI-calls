@@ -1,0 +1,8 @@
+PostMan API Call:
+
+Http Methods:
+    # Get
+    # post
+    # put
+    # patch
+    # delete
