@@ -69,6 +69,27 @@ Example:
 Banking websites such as State Bank of India Online Banking use:
 @ Set-Cookie: sessionId=abc123; Secure   
 
+Session:
+
+# An HTTP session is a sequence of requests and responses tied to a single user. 
+# Because HTTP is fundamentally stateless (it forgets you after every transaction), sessions use cookies or URL tokens to pass a unique Session ID. 
+# This lets servers remember login status or cart data across multiple clicks.
+
+
+How an HTTP Session Works
+# Initial Request: You send a request to a website.
+
+# Session Creation: The server recognizes a new user and creates a Session ID.
+# Storage: The server stores your user-specific data internally.
+# Cookie Exchange: The server sends the Session ID back to your browser using a Set-Cookie header.Your browser saves it.
+# Subsequent Requests: Every time you click or refresh, your browser automatically sends the Session ID back in the Cookie header so the server knows who you are.
+Common Threats & Best Practices:
+
+# Session Hijacking: Attackers can steal Session IDs through XSS if cookies aren't protected.
+# HttpOnly: Add this flag to cookies to prevent malicious JavaScript from reading them.
+# Secure: Ensure cookies are only sent over encrypted HTTPS connections.
+# Expiry: Sessions should automatically expire after a period of inactivity for better security.
+
 
 # Http Status code:
 

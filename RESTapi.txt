@@ -1,0 +1,129 @@
+REST API’s — Lifecycle:
+
+REST API Request/Response Lifecycle:
+# The REST API request and response cycle is the core process of communication between a client (like a web browser or mobile app) and a server over the HTTP/HTTPS protocol. 
+# It is a stateless, predictable loop where every client action triggers a structured server reaction, completing in milliseconds.
+# The Request/Response Lifecycle is the complete round-trip communication between a client and a server over HTTP — where the client sends a structured request, the server processes it, and returns a structured response. 
+# Every exchange follows this exact contract, no exceptions.
+
+
+RestApi flow of request and Response:
+Client                          Server
+  |                               |
+  |---[1. Build Request]--------->|
+  |   method + URL + headers + body
+  |                               |
+  |          [2. Server receives] |
+  |          [3. Parses + routes] |
+  |          [4. Processes logic] |
+  |          [5. Builds response] |
+  |                               |
+  |<--[6. Response returned]------|
+  |   status code + headers + body
+
+
+  1. METHOD
+
+What it is: An HTTP verb that declares the intent of the request
+
+| Method | Intent                | Idempotent   | Has Body      |
+| ------ | --------------------- | ------------ | ----------    |
+| GET    | Read                  | ✅ Yes       | ❌ No         |
+| POST   | Create a new resource | ❌ No        | ✅ Yes        |
+| PUT    | Replace (Full Update) | ✅ Yes       | ✅ Yes        |
+| PATCH  | Update (Partial)      | ❌ Usually   | ✅ Yes        |
+| DELETE | Remove                | ✅ Yes       | Optional      |
+
+
+# Idempotent means: calling the API multiple times produces the same result.
+
+2. URL
+
+# The address that identifies which resource you’re acting on.
+
+https://api.store.com/users/42/orders?status=pending
+|_____| |___________| |_____________| |______________|
+protocol    host           path            query string
+
+        --> Get orders of user with ID 42 where order status is pending.
+        Path --> /users/42/orders --> Resource being accessed
+        /users --> Collection resource
+        /42 --> Specific user (ID = 42)
+        /orders --> Sub-resource belonging to that user
+        Query String --> ?status=pending --> Filter or additional parameters
+
+In REST APIs, filters are usually passed as query parameters in the URL.
+Example:
+Filter by role and status:
+        GET /users?role=admin&status=active
+
+Server reads the query parameters and builds the database query.
+Common Filtering Patterns:
+Exact Match
+        GET /products?category=laptop
+
+        SQL:
+
+        SELECT * FROM products
+        WHERE category = 'laptop';
+
+
+3. HEADERS:
+
+# It contains Key-value metadata attached to the request or response — describing how to handle the data, not the data itself.
+# Why They Exist → To provide context without polluting the body.
+
+Request headers you’ll use constantly:
+
+Content-Type: application/json      → "My body is JSON"
+Authorization: Bearer <token>       → "Here's my identity proof"
+Accept: application/json            → "I want JSON back"
+
+Response headers:
+
+Content-Type: application/json      → "My response is JSON"
+Cache-Control: max-age=3600         → "Cache this for 1 hour"
+
+4. BODY
+# The payload — the actual data being sent, present only when you’re submitting something to the server.
+
+Client Request:
+
+POST /users
+Headers:
+Content-Type: application/json
+Authorization: Bearer abc123
+
+Body:
+{
+  "name": "kumar",
+  "email": "kumar@email.com"
+}
+Server Responds
+
+201 Created
+Headers:
+Content-Type: application/json
+
+Body:
+{
+  "id": 101,
+  "name": "kumar",
+  "email": "kumar@email.com"
+}
+GET and DELETE requests typically have no body. The body is meaningless without Content-Type telling the server how to parse it.
+
+5. STATUS CODE
+A 3-digit integer in the response that tells you what happened on the server — before you even parse the body.
+like :
+| Range | Meaning      | Examples                                           |
+| ----- | ------------ | -------------------------------------------------- |
+| 1xx   | information  | 100 Continue, 101 switching Protocals              |
+| 2xx   | Success      | 200 OK, 201 Created, 204 No Content                |
+| 3xx   | Redirect     | 301 Moved Permanently, 304 Not Modified            |
+| 4xx   | Client Error | 400 Bad Request, 401 Unauthorized, 404 Not Found   |
+| 5xx   | Server Error | 500 Internal Server Error, 503 Service Unavailable |
+
+
+authentication:
+        \https://swagger.io/docs/specification/v3_0/authentication/
