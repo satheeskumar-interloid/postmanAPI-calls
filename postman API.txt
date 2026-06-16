@@ -1,0 +1,147 @@
+PostMan API Call:
+
+Http Methods:
+    # Get
+    # post
+    # put
+    # patch
+    # delete
+
+HTTP Headers:
+We can view the HTTP headers using the browser devtools opening the Network tab to view the different requests made by the page.
+
+General-header: for both request and response messages.
+Request-header: only for request messages.
+Response-header: only for response messages.
+Entity-header: defines meta information about the entity-body or, if no body is present, about the resource identified by the request.
+
+Request Headers:
+Headers are commonly seen in HTTP requests:
+
+Host: to specify the host being queried for the resource like (domain name or an IP address).
+User-Agent: to describe the client requesting resources like (the browser& its version, OS).
+Cookie: Contains cookie-value pairs in the format (name=value).
+Accept: describes which media types of the client can understand.
+
+Response Headers:
+Headers are commonly seen in HTTP responses:
+
+WWW-Authenticate: notifies the client about the type of authentication required to access the requested resource.
+Server: contains information about the HTTP server, processed the request (version number).
+Set-Cookie: contains the cookies needed for client identification.
+
+
+
+cookies:
+# Internet cookies are tiny text files containing small amounts of data that websites store on your computer or device. 
+# HTTP is stateless (each request is independent), cookies help websites maintain state, such as keeping you logged in or remembering preferences
+
+First Request:
+HTTP/1.1 200 OK
+Set-Cookie: username=Kumar
+
+Later request:
+GET /profile HTTP/1.1
+Cookie: username=Kumar
+
+Types of Cookies:
+1. Session Cookies:
+Features:
+    >>Temporary cookies.
+    >>tored in browser memory.
+    >>Deleted when the browser is closed.
+    >>Commonly used for user sessions.
+
+2. Persistent Cookies:
+Features:
+    >>Stored on disk.
+    >>Have an expiration date.
+    >>Remain after browser restart.
+    >>Used to remember users and preferences.    
+    @ Set-Cookie: user=123; Expires=Wed, 31 Dec 2026
+
+3. Secure Cookies:
+Features:
+    >>Sent only over HTTPS.
+    >>Never transmitted through plain HTTP.
+    >>Protect sensitive information from network interception.     
+Example:
+Banking websites such as State Bank of India Online Banking use:
+@ Set-Cookie: sessionId=abc123; Secure   
+
+Session:
+
+# An HTTP session is a sequence of requests and responses tied to a single user. 
+# Because HTTP is fundamentally stateless (it forgets you after every transaction), sessions use cookies or URL tokens to pass a unique Session ID. 
+# This lets servers remember login status or cart data across multiple clicks.
+
+
+How an HTTP Session Works
+# Initial Request: You send a request to a website.
+
+# Session Creation: The server recognizes a new user and creates a Session ID.
+# Storage: The server stores your user-specific data internally.
+# Cookie Exchange: The server sends the Session ID back to your browser using a Set-Cookie header.Your browser saves it.
+# Subsequent Requests: Every time you click or refresh, your browser automatically sends the Session ID back in the Cookie header so the server knows who you are.
+Common Threats & Best Practices:
+
+# Session Hijacking: Attackers can steal Session IDs through XSS if cookies aren't protected.
+# HttpOnly: Add this flag to cookies to prevent malicious JavaScript from reading them.
+# Secure: Ensure cookies are only sent over encrypted HTTPS connections.
+# Expiry: Sessions should automatically expire after a period of inactivity for better security.
+
+
+# Http Status code:
+
+@ 1xx: Informational:
+
+        100 Continue: The initial part of the request has been received; the client should proceed.
+        101 Switching Protocols: The server is changing protocols (e.g., upgrading to WebSockets).
+        102 Processing: Server has received the request but is still working (prevents timeouts).
+        103 Early Hints: Used to return some response headers before the final message.
+
+@ 2xx: Success:
+
+        200 OK: Standard success code.
+        201 Created: Request fulfilled, and a new resource was created.
+        202 Accepted: Request accepted for processing, but not yet complete (async tasks).
+        203 Non-Authoritative Information: Response from a transformed proxy.
+        204 No Content: Success, but there is no body to return (common for DELETE).
+        205 Reset Content: Tells the client to reset the document view (e.g., clear a form).
+        206 Partial Content: Response to a Range header (used for video streaming or resumed downloads).
+
+@ 3xx: Redirection:
+
+        300 Multiple Choices: Multiple options for the resource exist.
+        301 Moved Permanently: Resource is at a new permanent URI.
+        302 Found (Temporary Redirect): Resource is temporarily elsewhere.
+        303 See Other: Redirects the client to get the resource at another URI via GET.
+        304 Not Modified: Crucial for performance. Tells the client their cached version is still valid.
+        307 Temporary Redirect: Like 302, but forbids the client from changing the HTTP method.
+        308 Permanent Redirect: Like 301, but forbids the client from changing the HTTP method.
+
+@4xx: Client Error:
+
+        400 Bad Request: Malformed syntax or invalid request.
+        401 Unauthorized: Authentication is required and has failed or hasn't been provided.
+        402 Payment Required: Reserved for future use (sometimes used for paywalls).
+        403 Forbidden: Authenticated but lacking permissions.
+        404 Not Found: Resource not found.
+        405 Method Not Allowed: The resource exists, but you used the wrong verb (e.g., POSTing to a read-only list).
+        406 Not Acceptable: Server cannot produce a response matching the Accept headers.
+        408 Request Timeout: The server timed out waiting for the request.
+        409 Conflict: Request conflicts with current state (e.g., edit conflict).
+        410 Gone: Resource used to exist but is gone forever.
+        413 Payload Too Large: Request body is larger than the server limits.
+        415 Unsupported Media Type: Server doesn't support the format (e.g., sent XML to a JSON API).
+        422 Unprocessable Entity: Semantic error; the data is valid but breaks business rules.
+        429 Too Many Requests: Rate limiting is in effect.
+
+5xx: Server Error:
+
+        500 Internal Server Error: Generic "crash" message.
+        501 Not Implemented: Server does not support the functionality.
+        502 Bad Gateway: Proxy/Gateway received an invalid response from the upstream server.
+        503 Service Unavailable: Server is overloaded or down for maintenance.
+        504 Gateway Timeout: Proxy/Gateway timed out waiting for the upstream server.
+
